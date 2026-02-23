@@ -17,5 +17,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy the rest of the application's code into the container
 COPY ./socialosintagent ./socialosintagent
 
-# Set the entrypoint to run the main module
-CMD ["python", "-m", "socialosintagent.main"]
+# Use ENTRYPOINT so that docker-compose run arguments (e.g. --stdin)
+# are appended to this command instead of replacing it.
+ENTRYPOINT ["python", "-m", "socialosintagent.main"]
